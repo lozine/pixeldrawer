@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel Art Creator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="startScreen">
+  <div class="card">
+    <h1>Pixel Art Creator</h1>
+    <p>Scegli dimensioni</p>
+
+    <div class="inputs">
+      <input type="number" id="width" placeholder="Larghezza">
+      <span>x</span>
+      <input type="number" id="height" placeholder="Altezza">
+    </div>
+
+    <button onclick="startEditor()">Inizia</button>
+  </div>
+</div>
+
+<div id="editor">
+
+  <div id="sidebar">
+    <img src="brush.png" draggable="false" onclick="setTool('brush')">
+    <img src="rubber.png" draggable="false" onclick="setTool('eraser')">
+    <img src="fill.png" draggable="false" onclick="setTool('fill')">
+    <img src="undo.png" draggable="false" onclick="undo()">
+    <img src="todo.png" draggable="false" onclick="redo()">
+    <img src="save.png" draggable="false" onclick="downloadPNG()">
+    <img src="gear.png" draggable="false" onclick="toggleColorPanel()">
+    <img id="clearBtn" src="clear.png" draggable="false" onclick="clearCanvas()">
+
+    <div id="colorPanel">
+      <input type="color" id="colorPicker">
+    </div>
+
+    <div id="colors">
+      <div style="background:#ff0000" onclick="setColor('#ff0000')"></div>
+      <div style="background:#ff8800" onclick="setColor('#ff8800')"></div>
+      <div style="background:#ffff00" onclick="setColor('#ffff00')"></div>
+      <div style="background:#88ff00" onclick="setColor('#88ff00')"></div>
+      <div style="background:#008800" onclick="setColor('#008800')"></div>
+      <div style="background:#0000ff" onclick="setColor('#0000ff')"></div>
+      <div style="background:#8000ff" onclick="setColor('#8000ff')"></div>
+      <div style="background:#ff00aa" onclick="setColor('#ff00aa')"></div>
+      <div style="background:#00ccff" onclick="setColor('#00ccff')"></div>
+      <div style="background:#ffffff" onclick="setColor('#ffffff')"></div>
+      <div style="background:#888888" onclick="setColor('#888888')"></div>
+      <div style="background:#000000" onclick="setColor('#000000')"></div>
+    </div>
+
+    <div id="opacityContainer">
+      <input type="range" id="opacitySlider" min="0" max="100" value="100">
+      <input type="number" id="opacityInput" min="0" max="100" value="100">
+    </div>
+
+  </div>
+
+  <div id="canvasWrapper">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <div id="zoomControls">
+    <img src="zoombackward.png" onclick="zoomOut()">
+    <input type="range" id="zoomSlider" min="5" max="40" value="20">
+    <img src="zoomforward.png" onclick="zoomIn()">
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

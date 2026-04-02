@@ -1,0 +1,158 @@
+body {
+  margin: 0;
+  background: #1b1b1b;
+  font-family: Arial;
+  color: white;
+  overflow: hidden;
+}
+
+#startScreen {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card {
+  background:#2a2a2a;
+  padding:40px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.inputs {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:20px 0;
+}
+
+.card input {
+  width:80px;
+  padding:10px;
+  text-align:center;
+}
+
+#editor {
+  display:none;
+  height:100vh;
+}
+
+/* SIDEBAR */
+#sidebar {
+  position:fixed;
+  left:0;
+  width:90px;
+  height:100%;
+  background:#242424;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:10px;
+  gap:12px;
+}
+
+#sidebar img {
+  width:40px;
+  height:40px;
+  cursor:pointer;
+  user-select:none;
+}
+
+#colors {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:5px;
+}
+
+#colors div {
+  width:28px;
+  height:28px;
+  cursor:pointer;
+  border:1px solid #555;
+}
+
+/* OPACITY */
+#opacityContainer {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:10px;
+  gap:5px;
+}
+
+#opacitySlider {
+  writing-mode: bt-lr;
+  -webkit-appearance: slider-vertical;
+  height:120px;
+}
+
+#opacityInput {
+  width:50px;
+  text-align:center;
+  background:#333;
+  color:white;
+  border:1px solid #555;
+  border-radius:4px;
+}
+
+/* CANVAS */
+#canvasWrapper {
+  position:absolute;
+  left:90px;
+  right:0;
+  top:0;
+  bottom:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:50px 0;
+  overflow:auto;
+}
+
+canvas {
+  border:1px solid #444;
+  image-rendering: pixelated;
+}
+
+/* ZOOM */
+#zoomControls {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(40,40,40,0.8);
+  padding:10px;
+  border-radius:10px;
+}
+
+#zoomControls img {
+  width:25px;
+  cursor:pointer;
+}
+
+#zoomSlider {
+  width:120px;
+}
+
+#colorPanel {
+  display: none;
+}
+
+#clearBtn {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
